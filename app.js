@@ -470,7 +470,7 @@ function finalPage() {
                 путешествия!
             </p>
 
-            
+            <div class="certificate-footer">
 <div class="certificate-seal">
 
     <div class="chit-library-seal">
