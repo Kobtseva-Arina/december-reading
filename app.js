@@ -10,8 +10,7 @@ function earned(b){return bookProgress(b)===100&&!!state.read[b.id]}
 function overall(){const tasks=Object.values(state.done).filter(Boolean).length;const reads=Object.values(state.read).filter(Boolean).length;return Math.round((tasks+reads)/(31+4)*100)}
 function foxSVG(){return `<svg class="fox-svg" viewBox="0 0 720 520" role="img" aria-label="Лисёнок Чит у зимней библиотеки"><rect width="720" height="520" fill="#e9e1d4"/><circle cx="590" cy="90" r="44" fill="#f8f1d8"/><path d="M0 360 Q130 290 260 355T520 340T720 350V520H0Z" fill="#dbe3d6"/><g fill="#344C40"><path d="M65 360l55-150 55 150z"/><path d="M560 360l60-175 60 175z"/></g><g transform="translate(300 170)"><path d="M20 130Q0 55 55 15L85 65 145 18 170 82Q190 155 135 205Q75 245 35 200Z" fill="#b95f38"/><path d="M48 120Q85 100 142 118Q132 180 95 196Q57 178 48 120" fill="#f1d2ad"/><circle cx="72" cy="112" r="5" fill="#493D32"/><circle cx="124" cy="112" r="5" fill="#493D32"/><path d="M92 132q8 8 16 0" fill="none" stroke="#493D32" stroke-width="4" stroke-linecap="round"/><path d="M28 175Q92 150 165 177" fill="none" stroke="#A3B29D" stroke-width="26" stroke-linecap="round"/><path d="M145 180q70 20 85 65" fill="none" stroke="#A3B29D" stroke-width="22" stroke-linecap="round"/><rect x="-65" y="212" width="300" height="115" rx="8" fill="#884954"/><path d="M85 212v115" stroke="#f1dcc0" stroke-width="4"/><path d="M-55 225q65-28 140 0v90q-70-28-140 0zM225 225q-65-28-140 0v90q70-28 140 0z" fill="#f7ead4"/></g><g fill="#C4A16A"><circle cx="140" cy="95" r="4"/><circle cx="205" cy="150" r="3"/><circle cx="520" cy="145" r="4"/></g></svg>`}
 function shell(title,body){return `<section class="section"><p class="eyebrow">Семейный книжный адвент · декабрь 2026</p><h2>${title}</h2>${body}</section>`}
-function home(){return `<section class="hero"><div><p class="eyebrow">1–31 декабря 2026</p><h1>Волшебная библиотека Чита</h1><p class="lead">31 день, 4 книги и маленькие чудеса 
-вместе с лисёнком Читом.<p>
+function home(){return `<section class="hero"><div><p class="eyebrow">1–31 декабря 2026</p><h1>Волшебная библиотека Чита</h1><p class="lead">31 день, 4 книги и маленькие чудеса вместе с лисёнком Читом.<p>
     До Нового года осталось совсем немного, 
     а лисёнку Читу нужна твоя помощь! 
     Вместе вы будете читать зимние истории, 
@@ -21,8 +20,7 @@ function home(){return `<section class="hero"><div><p class="eyebrow">1–31 д�
     Открывай по одному окошку каждый день 
     и наполняй декабрь чудесами!
 </p><div class="controls"><a class="btn" href="#calendar">Начать приключение</a><a class="btn ghost" href="#parents">Как это работает</a></div><div class="progress" aria-label="Общий прогресс"><i style="width:${overall()}%"></i></div><p class="small">Общий прогресс: ${overall()}%</p></div><div class="hero-art">
-<img
-    src="assets/hero.png"
+<img src="assets/hero.png"
     alt="Лисёнок Чит в зимней библиотеке"
     style="
         display: block;
