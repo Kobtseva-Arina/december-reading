@@ -978,3 +978,6 @@
     text-align: center !important;
     margin: 0 !important;
 }
+#diploma .certificate-footer {
+    outline: none !important;
+}
