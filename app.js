@@ -16,7 +16,35 @@ function books(){return shell('Книжная полка',`<div class="grid">${B
 function task(day){const x=DAYS[day-1],b=BOOKS.find(z=>z.id===x.bookId);return shell(`${day} декабря · ${x.title}`,`<div class="task-layout"><article class="panel">${b?`<p class="meta">${b.author} · «${b.title}»</p><div class="letter">Письмо от Чита<br><br>Сегодня я снова открыл книгу и спрятался между страницами. Читайте в своём темпе: важнее всего заметить то, что хочется обсудить вместе. Ваш Чит 🦊</div>`:`<p class="notice">Финальные дни посвящены итогам всего книжного месяца.</p>`}<h3>Задание</h3><p class="lead">${state.age==='5-6'?x.young:x.older}</p><label><input id="doneBox" type="checkbox" ${state.done[day]?'checked':''}> Мы выполнили задание</label><h3>Семейная заметка</h3><textarea id="dayNote" placeholder="Запишите мысль, смешную фразу ребёнка или впечатление…">${state.diary['d'+day]||''}</textarea></article><aside class="panel"><p class="meta">Маршрут</p><h3>${b?b.icon+' '+b.reward:'✨ Финал'}</h3><p>${b?'Награда откроется, когда выполнены все 7 заданий недели и книга отмечена прочитанной.':'29–31 декабря собираем впечатления и готовим диплом.'}</p><a class="btn ghost" href="#calendar">← К календарю</a></aside></div>`)}
 function diary(){return shell('Читательский дневник',`<p>У каждой книги — отдельная запись и собственная оценка.</p><div class="grid">${BOOKS.map(b=>`<article class="card"><p class="meta">${b.author}</p><h3>${b.title}</h3><textarea data-diary="${b.id}" placeholder="Что запомнилось? Что хотелось обсудить?">${state.diary['b'+b.id]||''}</textarea><div class="stars" data-stars="${b.id}" aria-label="Оценка книги">${[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-rate="${b.id}:${n}" class="${(state.ratings[b.id]||0)>=n?'on':''}">★</button>`).join('')}</div></article>`).join('')}</div>`)}
 function workshop(){return shell('Творческая мастерская',`<div class="grid"><article class="card"><h3>Зимняя закладка</h3><p>Сделайте закладку из плотной бумаги и добавьте символ книги, которую читаете сейчас.</p></article><article class="card"><h3>Банка слов</h3><p>Собирайте красивые, смешные и новые слова из семейного чтения.</p></article><article class="card"><h3>Книжная открытка</h3><p>Нарисуйте впечатление от прочитанного без пересказа сюжета.</p></article><article class="card"><h3>Домашняя выставка</h3><p>Разложите работы декабря рядом с книжной полкой и выберите любимую.</p></article></div>`)}
-function rewards(){return shell('Коллекция наград',`<div class="grid">${BOOKS.map(b=>`<article class="card" style="text-align:center"><div class="reward ${earned(b)?'earned':''}">${b.icon}</div><h3>${b.reward}</h3><p>${earned(b)?'Получено!':'Пока спрятано между страницами.'}</p></article>`).join('')}</div>`)}
+
+function rewards() {
+    return shell('Коллекция наград', `
+        <div class="rewards-grid">
+
+            ${BOOKS.map(b => `
+                <article class="reward-card">
+
+                    <img
+                        src="${b.icon}"
+                        alt="${b.reward}"
+                        class="reward-picture
+                        ${earned(b) ? 'unlocked' : 'locked'}"
+                    >
+
+                    <h3>${b.reward}</h3>
+
+                    <p>
+                        ${earned(b)
+                            ? 'Награда получена!'
+                            : 'Пока спрятано между страницами.'}
+                    </p>
+
+                </article>
+            `).join('')}
+
+        </div>
+    `);
+}
 function parents(){return shell('Родителям',`<div class="task-layout"><article class="panel"><h3>Как проходить адвент</h3><p>Достаточно 15–25 минут в день. Не превращайте чтение в проверку: вопрос нужен для разговора, а не для «правильного ответа». Для 5–6 лет сайт предлагает устный ответ или рисунок; для 7–10 — короткую письменную рефлексию и аргументацию.</p><p class="notice">Если семья пропустила день, ничего страшного: открытые задания остаются доступными. Деморежим предназначен для родителя и предварительного просмотра.</p><h3>Данные</h3><p>Прогресс хранится только в этом браузере через LocalStorage. Его можно экспортировать в JSON и перенести на другое устройство.</p><div class="controls no-print"><button class="btn" id="exportBtn">Экспорт прогресса</button><label class="btn ghost">Импорт JSON<input class="hidden" type="file" id="importFile" accept="application/json"></label><button class="btn danger" id="resetBtn">Сбросить прогресс</button></div></article><aside class="panel"><h3>Принципы</h3><p>• совместное чтение<br>• выбор и автономия ребёнка<br>• разговор вместо теста<br>• рисунок как полноценный ответ<br>• короткие регулярные ритуалы</p></aside></div>`)}
 function finalPage(){const ready=BOOKS.every(earned)&&Object.keys(state.done).filter(k=>state.done[k]).length===31;return shell('Финальная библиотека',`<div class="final-art"><h2 style="color:white">Все истории ведут в библиотеку</h2><p>Здесь встречаются четыре декабрьских маршрута и собранные семейные воспоминания.</p></div><div class="diploma" id="diploma"><p class="eyebrow">Декабрь между страницами · 2026</p><h2>Диплом читателя</h2><p>награждается</p><h3>${state.name||'________________'}</h3><p>за месяц семейного чтения, любопытство, разговоры о книгах и умение находить волшебство между страницами.</p><p style="font-size:36px">${BOOKS.map(b=>earned(b)?b.icon:'○').join(' · ')}</p></div><div class="controls no-print"><input type="text" id="nameInput" value="${state.name||''}" placeholder="Имя ребёнка" aria-label="Имя ребёнка"><button class="btn" id="printBtn">Печать / сохранить PDF</button></div>${ready?'':'<p class="notice">Диплом можно предварительно посмотреть уже сейчас. Полная коллекция символов появится после выполнения 31 задания и отметки четырёх книг как прочитанных.</p>'}`)}
 function render(){let h=location.hash||'#home',m=h.match(/^#day-(\d+)$/);let html=m?task(+m[1]):({ '#home':home,'#calendar':calendar,'#books':books,'#diary':diary,'#workshop':workshop,'#rewards':rewards,'#parents':parents,'#final':finalPage}[h]||home)();document.querySelector('#app').innerHTML=html;bind();window.scrollTo(0,0)}
