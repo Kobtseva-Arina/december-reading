@@ -17,10 +17,7 @@ function home(){return `<section class="hero"><div><p class="eyebrow">1–31 д�
     Вместе вы будете читать зимние истории, 
     открывать секретные письма, выполнять 
     увлекательные задания, мастерить подарки 
-    и наряжать волшебную ёлочку.
-</p>
-
-<p>
+    и наряжать волшебную ёлочку.</p><p>
     Открывай по одному окошку каждый день 
     и наполняй декабрь чудесами!
 </p><div class="controls"><a class="btn" href="#calendar">Начать приключение</a><a class="btn ghost" href="#parents">Как это работает</a></div><div class="progress" aria-label="Общий прогресс"><i style="width:${overall()}%"></i></div><p class="small">Общий прогресс: ${overall()}%</p></div><div class="hero-art">
