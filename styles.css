@@ -161,3 +161,286 @@
     }
 
 }
+
+/* ==================================
+   ВОЛШЕБНЫЙ КАЛЕНДАРЬ-ПАЗЛ
+   ================================== */
+
+.puzzle-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+    margin: 15px 0 8px;
+}
+
+.calendar.puzzle-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+
+/* Все фрагменты картины */
+
+.puzzle-calendar .puzzle-day,
+.puzzle-calendar .puzzle-decoration {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+
+    aspect-ratio: 15 / 14;
+
+    border-radius: 6px;
+
+    background-size: 700% 500%;
+    background-repeat: no-repeat;
+
+}
+
+/* Обычное календарное окошко */
+
+.puzzle-calendar .puzzle-day {
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #FCF8EF;
+
+    border: 1px solid #DED5C5;
+
+    color: #344C40;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+/* Номер дня */
+
+.puzzle-calendar .puzzle-day strong {
+
+    font-size: clamp(16px, 2.3vw, 30px);
+
+}
+
+/* Название задания */
+
+.puzzle-calendar .puzzle-day small {
+
+    font-size: clamp(9px, 1.1vw, 15px);
+    line-height: 1.25;
+
+}
+
+/* Закрытые дни */
+
+.puzzle-calendar .puzzle-day.locked {
+
+    background-color: #E8DFD2;
+    color: #796B5D;
+    opacity: 1;
+    cursor: not-allowed;
+
+}
+
+/* Доступное задание */
+
+.puzzle-calendar .puzzle-day:not(.locked):not(.revealed) {
+
+    background-color: #E3E9DD;
+
+}
+
+/* Текущий день */
+
+.puzzle-calendar .puzzle-day.today {
+
+    box-shadow: inset 0 0 0 3px #C4A16A;
+
+}
+
+/* Открытый фрагмент */
+
+.puzzle-calendar .puzzle-day.revealed {
+
+    background-image: url("assets/calendar-scene.png");
+
+    background-color: transparent;
+
+    border: none;
+
+    opacity: 1;
+    filter: none;
+
+}
+
+/* Декоративные части картины */
+
+.puzzle-calendar .puzzle-decoration {
+
+    background-image: url("assets/calendar-scene.png");
+
+}
+
+/* Номер открытого окошка */
+
+.puzzle-calendar .puzzle-day.revealed strong {
+
+    position: absolute;
+
+    top: 6px;
+    left: 6px;
+
+    background: rgba(52, 76, 64, 0.85);
+
+    color: #F5EFE4;
+
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    font-size: 15px;
+
+}
+
+/* Скрываем текст выполненного задания */
+
+.puzzle-calendar .puzzle-day.revealed small {
+
+    display: none;
+
+}
+
+/* Галочка выполненного задания */
+
+.puzzle-check {
+
+    position: absolute;
+
+    right: 6px;
+    bottom: 6px;
+
+    background: #344C40;
+    color: #F5EFE4;
+
+    border-radius: 50%;
+
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/* Прогресс сборки */
+
+.puzzle-progress {
+
+    margin: 25px 0;
+
+}
+
+.puzzle-progress p {
+
+    color: #344C40;
+    margin-bottom: 10px;
+
+}
+
+/* Финальное поздравление */
+
+.puzzle-congratulations {
+
+    margin-top: 35px;
+    text-align: center;
+
+    background: #FCF8EF;
+    padding: 25px;
+    border-radius: 20px;
+
+}
+
+.complete-scene {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 16px;
+
+    margin-top: 20px;
+
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+
+    .calendar.puzzle-calendar {
+
+        grid-template-columns:
+            repeat(7, minmax(0, 1fr));
+
+        gap: 2px;
+
+    }
+
+    .puzzle-calendar .puzzle-day {
+
+        padding: 3px;
+
+    }
+
+    .puzzle-calendar .puzzle-day small {
+
+        display: none;
+
+    }
+
+    .puzzle-calendar .puzzle-day strong {
+
+        font-size: 16px;
+
+    }
+
+    .puzzle-calendar .puzzle-day.revealed strong {
+
+        top: 2px;
+        left: 2px;
+
+        padding: 2px 4px;
+        font-size: 10px;
+
+    }
+
+    .puzzle-check {
+
+        width: 14px;
+        height: 14px;
+
+        right: 2px;
+        bottom: 2px;
+
+        font-size: 10px;
+
+    }
+
+}
