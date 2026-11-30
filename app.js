@@ -470,29 +470,99 @@ function finalPage() {
                 путешествия!
             </p>
 
-            <div class="certificate-footer">
+            
+<div class="certificate-seal">
 
-                <div class="certificate-seal">
+    <div class="chit-library-seal">
 
-                    <div class="seal-circle">
+        <svg viewBox="0 0 320 320"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Печать библиотеки Чита">
 
-                        <span class="seal-star">
-                            ✦
-                        </span>
+            <defs>
+                <path id="sealTop"
+                      d="M35 160 A125 125 0 0 1 285 160"/>
 
-                        <span class="seal-initials">
-                            ЛЧ
-                        </span>
+                <path id="sealBottom"
+                      d="M25 160 A135 135 0 0 0 295 160"/>
+            </defs>
 
-                        <span class="seal-decoration">
-                            ✧ ✧ ✧
-                        </span>
+            <g fill="none" stroke="currentColor">
 
-                    </div>
+                <circle cx="160" cy="160"
+                        r="151" stroke-width="3"/>
 
-                    <p>Печать библиотеки</p>
+                <circle cx="160" cy="160"
+                        r="144" stroke-width="1"/>
 
-                </div>
+                <circle cx="160" cy="160"
+                        r="105" stroke-width="1.5"/>
+
+                <circle cx="160" cy="160"
+                        r="100" stroke-width="1"/>
+
+            </g>
+
+            <g fill="currentColor"
+               font-family="Georgia, serif"
+               font-size="15"
+               letter-spacing="1.5">
+
+                <text text-anchor="middle">
+                    <textPath href="#sealTop"
+                              startOffset="50%">ВОЛШЕБНАЯ БИБЛИОТЕКА</textPath>
+                </text>
+
+                <text text-anchor="middle">
+                    <textPath href="#sealBottom"
+                              startOffset="50%">ХРАНИТЕЛЬ КНИЖНЫХ ЧУДЕС</textPath>
+                </text>
+
+                <text x="160" y="168"
+                      text-anchor="middle"
+                      font-size="88"
+                      font-style="italic"
+                      letter-spacing="-6">ЛЧ</text>
+
+                <circle cx="36" cy="160" r="3"/>
+                <circle cx="284" cy="160" r="3"/>
+
+                <g transform="translate(160 201)">
+
+                    <path d="M-13 9Q-16 2-6-4
+                             Q0-13 6-4Q16 2 13 9
+                             Q10 15 0 10Q-10 15-13 9Z"/>
+
+                    <ellipse cx="-15" cy="-7"
+                             rx="4.8" ry="7"
+                             transform="rotate(-28 -15 -7)"/>
+
+                    <ellipse cx="-6" cy="-16"
+                             rx="4.5" ry="7"/>
+
+                    <ellipse cx="6" cy="-16"
+                             rx="4.5" ry="7"/>
+
+                    <ellipse cx="15" cy="-7"
+                             rx="4.8" ry="7"
+                             transform="rotate(28 15 -7)"/>
+
+                </g>
+
+                <text x="160" y="243"
+                      text-anchor="middle"
+                      font-size="13"
+                      letter-spacing="3">2026</text>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+</div>
+
 
                 <div class="certificate-signature-block">
 
