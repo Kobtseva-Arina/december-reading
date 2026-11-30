@@ -66,3 +66,98 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ==============================
+   КОНТАКТЫ АВТОРА ПРОЕКТА
+   ============================== */
+
+.footer-contacts {
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px 15px;
+}
+
+.contacts-title {
+    color: #344C40;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: #344C40;
+    color: #F5EFE4;
+
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.social-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.social-icon:hover {
+    background: #A3B29D;
+    color: #344C40;
+    transform: translateY(-4px);
+}
+
+.social-icon:focus-visible {
+    outline: 2px solid #C4A16A;
+    outline-offset: 4px;
+}
+
+.footer-signature {
+    color: #493D32;
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 24px;
+}
+
+.footer-copyright {
+    color: #796B5D;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .social-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .social-links {
+        gap: 12px;
+    }
+
+}
+
+@media print {
+
+    .footer-contacts {
+        display: none;
+    }
+
+}
