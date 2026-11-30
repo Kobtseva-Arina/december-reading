@@ -31,9 +31,183 @@ function home(){return `<section class="hero"><div><p class="eyebrow">1–31 д�
     "
 >
 </div></section>`}
-function calendar(){const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];let cells='<div aria-hidden="true"></div>';for(let d=1;d<=31;d++){const x=DAYS[d-1],lock=!unlocked(d),done=state.done[d],today=new Date().getFullYear()==2026&&new Date().getMonth()==11&&new Date().getDate()==d;cells+=`<button class="day ${lock?'locked':''} ${done?'done':''} ${today?'today':''}" data-day="${d}" ${lock?'aria-disabled="true"':''}><strong>${d}</strong><small>${x.title}</small></button>`}return shell('Календарь приключений',`
-<p>Каждый день декабря хранит маленькую тайну. Открывай окошки, читай письма Чита, выполняй задания и помогай лисёнку подготовиться к Новому году!</p>
-<div class="controls"><div class="seg" aria-label="Возраст"><button data-age="5-6" class="${state.age==='5-6'?'active':''}">5–6 лет</button><button data-age="7-10" class="${state.age==='7-10'?'active':''}">7–10 лет</button></div><button class="btn ghost" id="demoBtn">${state.demo?'Выключить деморежим':'Включить деморежим'}</button></div><div class="calendar">${weekdays.map(w=>`<div class="weekday">${w}</div>`).join('')}${cells}</div>`)}
+
+function calendar() {
+
+    const weekdays = [
+        'Пн', 'Вт', 'Ср', 'Чт',
+        'Пт', 'Сб', 'Вс'
+    ];
+
+    let cells = '';
+
+    let completed = 0;
+
+    for (let i = 0; i < 35; i++) {
+
+        const day = i;
+
+        const col = i % 7;
+        const row = Math.floor(i / 7);
+
+        const posX = col / 6 * 100;
+        const posY = row / 4 * 100;
+
+        const position = `
+            background-position:
+                ${posX}% ${posY}%;
+        `;
+
+        // Декоративные ячейки
+
+        if (day === 0 || day > 31) {
+
+            cells += `
+                <div
+                    class="puzzle-decoration"
+                    style="${position}"
+                    aria-hidden="true">
+                </div>
+            `;
+
+            continue;
+        }
+
+        const x = DAYS[day - 1];
+
+        const lock = !unlocked(day);
+
+        const done = !!state.done[day];
+
+        const revealed = done && !lock;
+
+        const today =
+            new Date().getFullYear() === 2026 &&
+            new Date().getMonth() === 11 &&
+            new Date().getDate() === day;
+
+        if (revealed) completed++;
+
+        cells += `
+            <button
+                class="day puzzle-day
+                ${lock ? 'locked' : ''}
+                ${revealed ? 'done revealed' : ''}
+                ${today ? 'today' : ''}"
+
+                data-day="${day}"
+
+                ${lock ? 'aria-disabled="true"' : ''}
+
+                aria-label="${day} декабря: ${x.title}"
+
+                style="${position}">
+
+                <strong>${day}</strong>
+
+                <small>${x.title}</small>
+
+                ${revealed
+                    ? '<span class="puzzle-check">✓</span>'
+                    : ''}
+
+            </button>
+        `;
+    }
+
+    return shell('Календарь приключений', `
+
+        <p>
+            Каждый день декабря хранит маленькую тайну.
+            Открывай окошки, читай письма Чита,
+            выполняй задания и собирай
+            волшебную зимнюю картину!
+        </p>
+
+        <div class="controls">
+
+            <div class="seg" aria-label="Возраст">
+
+                <button
+                    data-age="5-6"
+                    class="${state.age === '5-6'
+                        ? 'active' : ''}">
+                    5–6 лет
+                </button>
+
+                <button
+                    data-age="7-10"
+                    class="${state.age === '7-10'
+                        ? 'active' : ''}">
+                    7–10 лет
+                </button>
+
+            </div>
+
+            <button
+                class="btn ghost"
+                id="demoBtn">
+
+                ${state.demo
+                    ? 'Выключить деморежим'
+                    : 'Включить деморежим'}
+
+            </button>
+
+        </div>
+
+        <div class="puzzle-progress">
+
+            <p>
+                Собрано фрагментов:
+                <strong>${completed} из 31</strong>
+            </p>
+
+            <div class="progress">
+                <i style="width:${completed / 31 * 100}%">
+                </i>
+            </div>
+
+        </div>
+
+        <div class="puzzle-weekdays">
+
+            ${weekdays.map(w => `
+                <div class="weekday">${w}</div>
+            `).join('')}
+
+        </div>
+
+        <div class="calendar puzzle-calendar">
+
+            ${cells}
+
+        </div>
+
+        ${completed === 31 ? `
+
+            <div class="puzzle-congratulations">
+
+                <h3>Волшебная картина собрана!</h3>
+
+                <p>
+                    Ты открыл все окошки
+                    и помог Читу наполнить
+                    декабрь настоящими чудесами!
+                </p>
+
+                <img
+                    src="assets/calendar-scene.png"
+                    alt="Волшебная библиотека Чита"
+                    class="complete-scene">
+
+            </div>
+
+        ` : ''}
+
+    `);
+}
+
 
 function books() {
     return shell('Книжная полка', `
