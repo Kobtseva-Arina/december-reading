@@ -2,7 +2,7 @@ const BOOKS=[
 {id:1,days:[1,7],title:'Зима в тепле',author:'Анн Эрботс',reward:'Волшебная ёлочная игрушка',
 icon:'assets/one.png',publisher:'Самокат',url:'https://samokatbook.ru/book/zima-v-teple/',note:'Книжка-картинка о зимнем уюте, чтении и тепле, которое можно создавать рядом с близкими.'},
 {id:2,days:[8,14],title:'Зимний мастер',author:'Нина Дашевская',reward:'Гирлянда маленьких чудес',
-icon: 'assets/two.png',url:'https://samokatbook.ru/book/zimniy-master/',note:'Зимняя повесть-сказка о чуде, ожидании снега и о том, как у каждого может быть своё волшебство.'},
+icon:'assets/two.png',url:'https://samokatbook.ru/book/zimniy-master/',note:'Зимняя повесть-сказка о чуде, ожидании снега и о том, как у каждого может быть своё волшебство.'},
 {id:3,days:[15,21],title:'Простодурсен. Зима от начала до конца',author:'Руне Белсвик',reward:'Рождественский подарок',
 icon:'assets/sry.png',url:'https://samokatbook.ru/book/prostodursen-zima-ot-nachala-do-kontsa/',note:'Сборник зимних историй, где повседневные заботы, дружба и простые радости обретают особый смысл.'},
 {id:4,days:[22,28],title:'Ёлка, пряники, подарки',author:'Ульф Нильсон',reward:'Звезда новогоднего волшебства',
