@@ -306,7 +306,237 @@ function parents(){return shell('Родителям',`<div class="task-layout"><
 
 <h3>Данные</h3>
 <p>Прогресс хранится только в этом браузере через LocalStorage. Его можно экспортировать в JSON и перенести на другое устройство.</p><div class="controls no-print"><button class="btn" id="exportBtn">Экспорт прогресса</button><label class="btn ghost">Импорт JSON<input class="hidden" type="file" id="importFile" accept="application/json"></label><button class="btn danger" id="resetBtn">Сбросить прогресс</button></div></article><aside class="panel"><h3>Принципы</h3><p>• совместное чтение<br>• выбор и автономия ребёнка<br>• разговор вместо теста<br>• рисунок как полноценный ответ<br>• короткие регулярные ритуалы</p></aside></div>`)}
-function finalPage(){const ready=BOOKS.every(earned)&&Object.keys(state.done).filter(k=>state.done[k]).length===31;return shell('Финальная библиотека',`<div class="final-art"><h2 style="color:white">Все истории ведут в библиотеку</h2><p>Здесь встречаются четыре декабрьских маршрута и собранные семейные воспоминания.</p></div><div class="diploma" id="diploma"><p class="eyebrow">Декабрь между страницами · 2026</p><h2>Диплом читателя</h2><p>награждается</p><h3>${state.name||'________________'}</h3><p>за месяц семейного чтения, любопытство, разговоры о книгах и умение находить волшебство между страницами.</p><p style="font-size:36px">${BOOKS.map(b=>earned(b)?b.icon:'○').join(' · ')}</p></div><div class="controls no-print"><input type="text" id="nameInput" value="${state.name||''}" placeholder="Имя ребёнка" aria-label="Имя ребёнка"><button class="btn" id="printBtn">Печать / сохранить PDF</button></div>${ready?'':'<p class="notice">Диплом можно предварительно посмотреть уже сейчас. Полная коллекция символов появится после выполнения 31 задания и отметки четырёх книг как прочитанных.</p>'}`)}
+
+function finalPage() {
+
+    const readCount = BOOKS.filter(
+        b => state.read[b.id]
+    ).length;
+
+    const doneCount = DAYS.filter(
+        (x, i) => state.done[i + 1]
+    ).length;
+
+    const rewardCount = BOOKS.filter(
+        b => earned(b)
+    ).length;
+
+    const ready =
+        readCount === 4 &&
+        doneCount === 31 &&
+        rewardCount === 4;
+
+    const safeName = String(state.name || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    return shell('Последняя страница сказки', `
+
+        <div class="final-story">
+
+            <div class="final-stars">
+                ✦ ✧ ✦ ✧ ✦
+            </div>
+
+            <h2>
+                У каждой истории есть продолжение...
+            </h2>
+
+            <p>
+                Мой дорогой книжный друг!
+                Спасибо, что путешествуешь вместе
+                со мной, открываешь новые истории
+                и помогаешь создавать
+                новогодние чудеса.
+            </p>
+
+            <p>
+                Наш декабрьский адвент подходит
+                к концу, но впереди тебя ждёт
+                ещё столько удивительных книг!
+            </p>
+
+            <p class="final-sign">
+                С теплом, твой Чит.
+            </p>
+
+        </div>
+
+        <div class="final-statistics">
+
+            <article class="card">
+                <span class="stat-icon">📚</span>
+                <strong>${readCount} / 4</strong>
+                <p>Прочитано книг</p>
+            </article>
+
+            <article class="card">
+                <span class="stat-icon">✦</span>
+                <strong>${doneCount} / 31</strong>
+                <p>Выполнено заданий</p>
+            </article>
+
+            <article class="card">
+                <span class="stat-icon">🎁</span>
+                <strong>${rewardCount} / 4</strong>
+                <p>Получено наград</p>
+            </article>
+
+        </div>
+
+        ${ready ? `
+
+            <div class="final-celebration">
+                <h3>Ура! Путешествие завершено!</h3>
+                <p>
+                    Ты настоящий хранитель
+                    книжных чудес!
+                </p>
+            </div>
+
+            <div class="final-picture">
+                <img
+                    src="assets/calendar-scene.png"
+                    alt="Волшебная библиотека Чита"
+                >
+            </div>
+
+        ` : `
+
+            <p class="notice">
+                Продолжай своё книжное путешествие.
+                Впереди тебя ждут новые открытия!
+            </p>
+
+        `}
+
+        <div class="certificate-controls no-print">
+
+            <h3>Твой памятный диплом</h3>
+
+            <label for="nameInput">
+                Введи имя маленького читателя:
+            </label>
+
+            <input
+                id="nameInput"
+                type="text"
+                value="${safeName}"
+                placeholder="Имя ребёнка"
+            >
+
+        </div>
+
+        <div id="diploma" class="diploma chit-diploma">
+
+            <div class="certificate-ornament">
+                ✧ ─── ✦ ─── ✧
+            </div>
+
+            <p class="certificate-kicker">
+                ВОЛШЕБНАЯ БИБЛИОТЕКА ЧИТА
+            </p>
+
+            <h2 class="certificate-title">
+                Диплом
+            </h2>
+
+            <p class="certificate-subtitle">
+                Хранителя книжных чудес
+            </p>
+
+            <p class="certificate-award-text">
+                награждается
+            </p>
+
+            <h3 class="certificate-name">
+                ${safeName || '________________'}
+            </h3>
+
+            <p class="certificate-main-text">
+                За любознательность, любовь
+                к книгам, участие в декабрьских
+                приключениях и удивительное
+                умение находить волшебство
+                между страницами.
+            </p>
+
+            <p class="certificate-wish">
+                Пусть каждая новая книга
+                становится началом прекрасного
+                путешествия!
+            </p>
+
+            <div class="certificate-footer">
+
+                <div class="certificate-seal">
+
+                    <div class="seal-circle">
+
+                        <span class="seal-star">
+                            ✦
+                        </span>
+
+                        <span class="seal-initials">
+                            ЛЧ
+                        </span>
+
+                        <span class="seal-decoration">
+                            ✧ ✧ ✧
+                        </span>
+
+                    </div>
+
+                    <p>Печать библиотеки</p>
+
+                </div>
+
+                <div class="certificate-signature-block">
+
+                    <div class="certificate-signature">
+                        Лисёнок Чит
+                    </div>
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        Хранитель волшебной библиотеки
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="certificate-date">
+                31 декабря 2026 года
+            </p>
+
+            <div class="certificate-ornament">
+                ✧ ─── ✦ ─── ✧
+            </div>
+
+        </div>
+
+        <div class="certificate-actions no-print">
+
+            <button
+                id="printBtn"
+                class="btn">
+                Распечатать / сохранить PDF
+            </button>
+
+            <a href="#calendar" class="btn ghost">
+                Вернуться к приключениям
+            </a>
+
+        </div>
+
+    `);
+}
+
 function render(){let h=location.hash||'#home',m=h.match(/^#day-(\d+)$/);let html=m?task(+m[1]):({ '#home':home,'#calendar':calendar,'#books':books,'#diary':diary,'#workshop':workshop,'#rewards':rewards,'#parents':parents,'#final':finalPage}[h]||home)();document.querySelector('#app').innerHTML=html;bind();window.scrollTo(0,0)}
 function bind(){document.querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>{let d=+el.dataset.day;if(!unlocked(d)){toast('Это окошко ещё спит ❄');return}location.hash='#day-'+d});document.querySelectorAll('[data-age]').forEach(el=>el.onclick=()=>{state.age=el.dataset.age;save();render()});document.querySelector('#demoBtn')?.addEventListener('click',()=>{state.demo=!state.demo;save();render()});document.querySelector('#doneBox')?.addEventListener('change',e=>{let d=+(location.hash.match(/\d+/)||[])[0];state.done[d]=e.target.checked;save();toast(e.target.checked?'Задание отмечено ✓':'Отметка снята')});document.querySelector('#dayNote')?.addEventListener('input',e=>{let d=+(location.hash.match(/\d+/)||[])[0];state.diary['d'+d]=e.target.value;save()});document.querySelectorAll('[data-read]').forEach(el=>el.onchange=e=>{state.read[el.dataset.read]=e.target.checked;save();render();toast('Книжная полка обновлена')});document.querySelectorAll('[data-diary]').forEach(el=>el.oninput=e=>{state.diary['b'+el.dataset.diary]=e.target.value;save()});document.querySelectorAll('[data-rate]').forEach(el=>el.onclick=()=>{let[id,n]=el.dataset.rate.split(':');state.ratings[id]=+n;save();render()});document.querySelector('#nameInput')?.addEventListener('input',e=>{state.name=e.target.value;save();document.querySelector('#diploma h3').textContent=e.target.value||'________________'});document.querySelector('#printBtn')?.addEventListener('click',()=>window.print());document.querySelector('#exportBtn')?.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='december-progress-2026.json';a.click();URL.revokeObjectURL(a.href)});document.querySelector('#importFile')?.addEventListener('change',async e=>{try{const o=JSON.parse(await e.target.files[0].text());state={...defaults,...o};save();toast('Прогресс импортирован');setTimeout(render,400)}catch{alert('Не удалось прочитать файл прогресса.')}});document.querySelector('#resetBtn')?.addEventListener('click',()=>{if(confirm('Удалить весь прогресс, дневник и оценки на этом устройстве?')){state={...defaults};save();render();toast('Прогресс сброшен')}})}
 window.addEventListener('hashchange',render);document.querySelector('#menuBtn').onclick=()=>{const n=document.querySelector('#nav'),b=document.querySelector('#menuBtn'),o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)};document.querySelector('#nav').onclick=()=>document.querySelector('#nav').classList.remove('open');render();
