@@ -1,15 +1,3 @@
-
-<img
-    src="assets/hero.png"
-    alt="Лисёнок Чит в зимней библиотеке"
-    style="
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 24px;
-        object-fit: contain;
-    "
->
 const KEY='dbp_2026_v1';
 const defaults={age:'5-6',demo:false,done:{},read:{},diary:{},ratings:{},name:''};
 let state=load();
@@ -35,7 +23,19 @@ function home(){return `<section class="hero"><div><p class="eyebrow">1–31 д�
 <p>
     Открывай по одному окошку каждый день 
     и наполняй декабрь чудесами!
-</p><div class="controls"><a class="btn" href="#calendar">Начать приключение</a><a class="btn ghost" href="#parents">Как это работает</a></div><div class="progress" aria-label="Общий прогресс"><i style="width:${overall()}%"></i></div><p class="small">Общий прогресс: ${overall()}%</p></div><div class="hero-art">${foxSVG()}</div></section>`}
+</p><div class="controls"><a class="btn" href="#calendar">Начать приключение</a><a class="btn ghost" href="#parents">Как это работает</a></div><div class="progress" aria-label="Общий прогресс"><i style="width:${overall()}%"></i></div><p class="small">Общий прогресс: ${overall()}%</p></div><div class="hero-art">
+<img
+    src="assets/hero.png"
+    alt="Лисёнок Чит в зимней библиотеке"
+    style="
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        object-fit: contain;
+    "
+>
+</div></section>`}
 function calendar(){const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];let cells='<div aria-hidden="true"></div>';for(let d=1;d<=31;d++){const x=DAYS[d-1],lock=!unlocked(d),done=state.done[d],today=new Date().getFullYear()==2026&&new Date().getMonth()==11&&new Date().getDate()==d;cells+=`<button class="day ${lock?'locked':''} ${done?'done':''} ${today?'today':''}" data-day="${d}" ${lock?'aria-disabled="true"':''}><strong>${d}</strong><small>${x.title}</small></button>`}return shell('Календарь приключений',`<p>Окошко открывается по локальной дате устройства. Деморежим открывает весь месяц для предварительного просмотра.</p><div class="controls"><div class="seg" aria-label="Возраст"><button data-age="5-6" class="${state.age==='5-6'?'active':''}">5–6 лет</button><button data-age="7-10" class="${state.age==='7-10'?'active':''}">7–10 лет</button></div><button class="btn ghost" id="demoBtn">${state.demo?'Выключить деморежим':'Включить деморежим'}</button></div><div class="calendar">${weekdays.map(w=>`<div class="weekday">${w}</div>`).join('')}${cells}</div>`)}
 function books(){return shell('Книжная полка',`<div class="grid">${BOOKS.map(b=>`<article class="card"><div class="book-spine"></div><p class="meta">${b.days[0]}–${b.days[1]} декабря · ${b.author}</p><h3>${b.title}</h3><p>${b.note}</p><p><a href="${b.url}" target="_blank" rel="noopener">Страница издательства ↗</a></p><label><input type="checkbox" data-read="${b.id}" ${state.read[b.id]?'checked':''}> Книга прочитана</label><div class="progress"><i style="width:${bookProgress(b)}%"></i></div><p class="small">Задания: ${bookProgress(b)}% · награда ${b.icon}</p></article>`).join('')}</div>`)}
 function task(day){const x=DAYS[day-1],b=BOOKS.find(z=>z.id===x.bookId);return shell(`${day} декабря · ${x.title}`,`<div class="task-layout"><article class="panel">${b?`<p class="meta">${b.author} · «${b.title}»</p><div class="letter">Письмо от Чита<br><br>Сегодня я снова открыл книгу и спрятался между страницами. Читайте в своём темпе: важнее всего заметить то, что хочется обсудить вместе. Ваш Чит 🦊</div>`:`<p class="notice">Финальные дни посвящены итогам всего книжного месяца.</p>`}<h3>Задание</h3><p class="lead">${state.age==='5-6'?x.young:x.older}</p><label><input id="doneBox" type="checkbox" ${state.done[day]?'checked':''}> Мы выполнили задание</label><h3>Семейная заметка</h3><textarea id="dayNote" placeholder="Запишите мысль, смешную фразу ребёнка или впечатление…">${state.diary['d'+day]||''}</textarea></article><aside class="panel"><p class="meta">Маршрут</p><h3>${b?b.icon+' '+b.reward:'✨ Финал'}</h3><p>${b?'Награда откроется, когда выполнены все 7 заданий недели и книга отмечена прочитанной.':'29–31 декабря собираем впечатления и готовим диплом.'}</p><a class="btn ghost" href="#calendar">← К календарю</a></aside></div>`)}
