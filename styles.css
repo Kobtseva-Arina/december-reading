@@ -787,3 +787,92 @@
     }
 
 }
+
+/* Новая печать лисёнка Чита */
+
+.chit-library-seal {
+    width: 150px;
+    max-width: 100%;
+    color: #884954;
+    opacity: 0.9;
+    transform: rotate(-8deg);
+    margin: 0 auto;
+}
+
+.chit-library-seal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Печать и подпись по центру диплома */
+
+#diploma .certificate-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px auto 20px;
+}
+
+#diploma .certificate-seal {
+    flex: 0 0 auto;
+}
+
+#diploma .certificate-signature-block {
+    text-align: center;
+    min-width: 0;
+}
+
+#diploma .certificate-signature {
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: #884954;
+}
+
+#diploma .signature-line {
+    width: 180px;
+    margin: 8px auto;
+    background: #C4A16A;
+}
+
+/* Адаптация для телефона */
+
+@media screen and (max-width: 600px) {
+
+    .chit-library-seal {
+        width: 115px;
+    }
+
+    #diploma .certificate-footer {
+        gap: 15px;
+    }
+
+    #diploma .certificate-signature {
+        font-size: 28px;
+    }
+
+    #diploma .signature-line {
+        width: 130px;
+    }
+}
+
+/* Оформление при печати */
+
+@media print {
+
+    .chit-library-seal {
+        width: 32mm;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    #diploma .certificate-footer {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8mm;
+    }
+}
+
