@@ -1,3 +1,15 @@
+
+<img
+    src="assets/hero.png"
+    alt="Лисёнок Чит в зимней библиотеке"
+    style="
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        object-fit: contain;
+    "
+>
 const KEY='dbp_2026_v1';
 const defaults={age:'5-6',demo:false,done:{},read:{},diary:{},ratings:{},name:''};
 let state=load();
