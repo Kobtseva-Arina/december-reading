@@ -305,7 +305,79 @@ function parents(){return shell('Родителям',`<div class="task-layout"><
 <p>Деморежим позволяет заранее познакомиться со всеми 31 заданием независимо от текущей даты. Чтобы сохранить атмосферу ожидания Нового года, рекомендуем открывать по одному окошку каждый день.</p>
 
 <h3>Данные</h3>
-<p>Прогресс хранится только в этом браузере через LocalStorage. Его можно экспортировать в JSON и перенести на другое устройство.</p><div class="controls no-print"><button class="btn" id="exportBtn">Экспорт прогресса</button><label class="btn ghost">Импорт JSON<input class="hidden" type="file" id="importFile" accept="application/json"></label><button class="btn danger" id="resetBtn">Сбросить прогресс</button></div></article><aside class="panel"><h3>Принципы</h3><p>• совместное чтение<br>• выбор и автономия ребёнка<br>• разговор вместо теста<br>• рисунок как полноценный ответ<br>• короткие регулярные ритуалы</p></aside></div>`)}
+<p>Прогресс хранится только в этом браузере через LocalStorage. Его можно экспортировать в JSON и перенести на другое устройство.</p><div class="controls no-print"><button class="btn" id="exportBtn">Экспорт прогресса</button><label class="btn ghost">Импорт JSON<input class="hidden" type="file" id="importFile" accept="application/json"></label><button class="btn danger" id="resetBtn">Сбросить прогресс</button></div>
+<div class="donation-card">
+
+    <div class="donation-heart">♡</div>
+
+    <p class="donation-eyebrow">
+        Маленький вклад в большую сказку
+    </p>
+
+    <h3>Поможем чудесам продолжаться?</h3>
+
+    <p>
+        «Волшебная библиотека Чита» —
+        небольшой авторский проект,
+        созданный с любовью к детям,
+        книгам и семейному чтению.
+    </p>
+
+    <p>
+        Если адвент подарил вашей семье
+        тёплые моменты, радость открытий
+        и вдохновение, вы можете
+        поддержать создание новых
+        образовательных материалов.
+    </p>
+
+    <a href="https://pay.cloudtips.ru/p/bf92a72b"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="donation-button">
+
+        ♡ Поддержать проект
+
+    </a>
+
+    <div class="donation-qr">
+
+        <a href="https://pay.cloudtips.ru/p/bf92a72b"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img
+                src="assets/chit-donation-qr.png"
+                alt="QR-код для поддержки проекта"
+            >
+
+        </a>
+
+        <p>
+            Отсканируйте QR-код камерой телефона
+        </p>
+
+    </div>
+
+    <p class="donation-note">
+        Поддержка полностью добровольна.
+        Все материалы адвента доступны
+        бесплатно независимо от вашего решения.
+    </p>
+
+    <div class="donation-signature">
+
+        Спасибо, что помогаете
+        нашей сказке расти!
+
+        <br>
+
+        С теплом, Чит и Арина.
+
+    </div>
+
+</div>
+</article><aside class="panel"><h3>Принципы</h3><p>• совместное чтение<br>• выбор и автономия ребёнка<br>• разговор вместо теста<br>• рисунок как полноценный ответ<br>• короткие регулярные ритуалы</p></aside></div>`)}
 
 function finalPage() {
 
