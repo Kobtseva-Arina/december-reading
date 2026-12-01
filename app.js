@@ -308,8 +308,6 @@ function parents(){return shell('Родителям',`<div class="task-layout"><
 <p>Прогресс хранится только в этом браузере через LocalStorage. Его можно экспортировать в JSON и перенести на другое устройство.</p><div class="controls no-print"><button class="btn" id="exportBtn">Экспорт прогресса</button><label class="btn ghost">Импорт JSON<input class="hidden" type="file" id="importFile" accept="application/json"></label><button class="btn danger" id="resetBtn">Сбросить прогресс</button></div>
 <div class="donation-card">
 
-    <div class="donation-heart">♡</div>
-
     <p class="donation-eyebrow">
         Маленький вклад в большую сказку
     </p>
@@ -336,7 +334,7 @@ function parents(){return shell('Родителям',`<div class="task-layout"><
        rel="noopener noreferrer"
        class="donation-button">
 
-        ♡ Поддержать проект
+        Поддержать проект
 
     </a>
 
