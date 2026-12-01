@@ -981,3 +981,154 @@
 #diploma .certificate-footer {
     outline: none !important;
 }
+
+/* ==================================
+   ПОДДЕРЖКА ПРОЕКТА
+   ================================== */
+
+.donation-card {
+    box-sizing: border-box;
+    margin: 35px 0 10px;
+    padding: 30px 25px;
+
+    background: #FCF8EF;
+    border: 1px solid #C4A16A;
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.donation-heart {
+    color: #884954;
+    font-size: 60px;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.donation-eyebrow {
+    color: #884954;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.donation-card h3 {
+    color: #344C40;
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 18px 0;
+}
+
+.donation-card p {
+    color: #493D32;
+    line-height: 1.7;
+}
+
+/* Кнопка поддержки */
+
+.donation-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 14px 25px;
+    margin: 18px auto;
+
+    background: #344C40;
+    color: #F5EFE4 !important;
+
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.donation-button:hover {
+    background: #884954;
+    transform: translateY(-2px);
+}
+
+.donation-button:focus-visible {
+    outline: 2px solid #C4A16A;
+    outline-offset: 4px;
+}
+
+/* QR-код */
+
+.donation-qr {
+    margin: 12px auto 20px;
+    text-align: center;
+}
+
+.donation-qr img {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+
+    background: white;
+    border-radius: 8px;
+}
+
+.donation-card .donation-qr p {
+    font-size: 12px;
+    color: #796B5D;
+    margin-top: 10px;
+}
+
+/* Примечание */
+
+.donation-card .donation-note {
+    color: #796B5D;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Подпись */
+
+.donation-signature {
+    border-top: 1px solid #DED5C5;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #884954;
+}
+
+/* Мобильная версия */
+
+@media screen and (max-width: 600px) {
+
+    .donation-card {
+        padding: 22px 16px;
+    }
+
+    .donation-button {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .donation-qr img {
+        width: 130px;
+    }
+
+    .donation-signature {
+        font-size: 24px;
+    }
+}
+
+/* Не показывать при печати */
+
+@media print {
+    .donation-card {
+        display: none !important;
+    }
+}
