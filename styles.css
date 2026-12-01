@@ -1132,3 +1132,31 @@
         display: none !important;
     }
 }
+.donation-heart {
+    display: none !important;
+}
+
+.donation-card {
+    text-align: center;
+    border: 1px solid #C4A16A;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.donation-qr img {
+    width: 150px !important;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}
+
+.donation-button {
+    display: inline-block;
+    background: #344C40;
+    color: #F5EFE4 !important;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+}
