@@ -1343,3 +1343,127 @@
     }
 
 }
+
+/* ==================================
+   БЛАГОДАРНОСТЬ ЗА ОТЗЫВ
+   ================================== */
+
+.review-thanks {
+    text-align: center;
+    padding: 20px 10px;
+    color: #493D32;
+    animation: chitLetterAppear 0.7s ease both;
+}
+
+.thanks-envelope {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 25px;
+}
+
+.review-thanks .thanks-eyebrow {
+    color: #884954;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.review-thanks h3 {
+    color: #344C40;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 20px 0;
+}
+
+.review-thanks p {
+    max-width: 550px;
+    margin: 18px auto;
+    line-height: 1.7;
+}
+
+.thanks-signature {
+    color: #884954;
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    line-height: 1.4;
+    margin: 30px 0;
+}
+
+.thanks-button {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+
+    background: #344C40;
+    color: #F5EFE4 !important;
+
+    padding: 15px 28px;
+    border-radius: 40px;
+
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.thanks-button:hover {
+    background: #884954;
+}
+
+.review-status {
+    color: #884954;
+    font-size: 14px;
+    text-align: center;
+}
+
+.review-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Плавное появление письма */
+
+@keyframes chitLetterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Мобильная версия */
+
+@media screen and (max-width: 600px) {
+
+    .review-thanks {
+        padding: 15px 0;
+    }
+
+    .thanks-envelope {
+        width: 120px;
+    }
+
+    .thanks-signature {
+        font-size: 26px;
+    }
+
+    .thanks-button {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .review-thanks {
+        animation: none;
+    }
+
+}
