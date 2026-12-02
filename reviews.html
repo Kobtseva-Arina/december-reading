@@ -1,1 +1,215 @@
 
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Отзывы — Волшебная библиотека Чита</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="index.html#home">
+        ❄ Волшебная библиотека Чита
+    </a>
+
+    <nav>
+        <a href="index.html#calendar">Календарь</a>
+        <a href="index.html#books">Книги</a>
+        <a href="index.html#diary">Дневник</a>
+        <a href="index.html#workshop">Мастерская</a>
+        <a href="index.html#rewards">Награды</a>
+        <a href="index.html#parents">Родителям</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="index.html#final">Финал</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="section reviews-section">
+
+        <p class="eyebrow">
+            Семейный книжный адвент · 2026
+        </p>
+
+        <h2>Книга добрых слов</h2>
+
+        <p class="lead">
+            У каждой истории есть свои читатели.
+            А у нашей библиотеки — вы!
+        </p>
+
+        <p>
+            Расскажите, каким стало ваше путешествие
+            вместе с Читом. Ваши впечатления помогут
+            нам создавать новые книжные приключения.
+        </p>
+
+        <div class="review-card">
+
+            <h3>Оставить отзыв</h3>
+
+            <form
+                action="https://formspree.io/f/moedgndk"
+                method="POST"
+                class="review-form">
+
+                <label for="reviewName">
+                    Ваше имя (необязательно)
+                </label>
+
+                <input
+                    id="reviewName"
+                    name="Имя"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Как к вам обращаться?">
+
+                <fieldset class="review-rating">
+
+                    <legend>
+                        Как вам наш книжный адвент?
+                    </legend>
+
+                    <div class="rating-stars">
+
+                        <input type="radio"
+                               id="star5"
+                               name="Оценка"
+                               value="5"
+                               required>
+                        <label for="star5"
+                               aria-label="5 звёзд">★</label>
+
+                        <input type="radio"
+                               id="star4"
+                               name="Оценка"
+                               value="4">
+                        <label for="star4"
+                               aria-label="4 звезды">★</label>
+
+                        <input type="radio"
+                               id="star3"
+                               name="Оценка"
+                               value="3">
+                        <label for="star3"
+                               aria-label="3 звезды">★</label>
+
+                        <input type="radio"
+                               id="star2"
+                               name="Оценка"
+                               value="2">
+                        <label for="star2"
+                               aria-label="2 звезды">★</label>
+
+                        <input type="radio"
+                               id="star1"
+                               name="Оценка"
+                               value="1">
+                        <label for="star1"
+                               aria-label="1 звезда">★</label>
+
+                    </div>
+
+                </fieldset>
+
+                <label for="reviewText">
+                    Ваши впечатления
+                </label>
+
+                <textarea
+                    id="reviewText"
+                    name="Отзыв"
+                    rows="6"
+                    maxlength="3000"
+                    placeholder="Что понравилось? Какие задания запомнились? Чего хотелось бы добавить?"
+                    required></textarea>
+
+                <label class="review-checkbox">
+
+                    <input
+                        type="checkbox"
+                        name="Разрешение на публикацию"
+                        value="Да">
+
+                    Разрешаю опубликовать мой отзыв
+                    на сайте проекта.
+
+                </label>
+
+                <p class="review-note">
+                    Форма предназначена для взрослых.
+                    Пожалуйста, не указывайте персональные
+                    данные детей. Отзывы передаются автору
+                    проекта через сервис Formspree.
+                </p>
+
+                <button
+                    type="submit"
+                    class="btn review-submit">
+
+                    Отправить отзыв
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="review-signature">
+
+            Каждое доброе слово — ещё один
+            огонёк в нашей библиотеке.
+
+            <br>
+
+            С теплом, ваш Чит.
+
+        </div>
+
+        <p class="review-back">
+
+            <a href="index.html#calendar"
+               class="btn ghost">
+
+                Вернуться к приключениям
+
+            </a>
+
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Волшебная библиотека Чита · 2026</p>
+
+    <p>
+        <a href="mailto:arisha@kobtsevaaa.ru">
+            Связаться с автором проекта
+        </a>
+    </p>
+
+</footer>
+
+</body>
+
+</html>
