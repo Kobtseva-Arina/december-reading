@@ -210,6 +210,186 @@
 
 </footer>
 
+<script>
+
+const reviewForm = document.querySelector('.review-form');
+
+if (reviewForm) {
+
+    reviewForm.addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const button = reviewForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = 'Отправляем письмо Читу...';
+
+        let status = reviewForm.querySelector('.review-status');
+
+        if (!status) {
+            status = document.createElement('p');
+            status.className = 'review-status';
+            status.setAttribute('role', 'alert');
+            reviewForm.appendChild(status);
+        }
+
+        status.textContent = '';
+
+        try {
+
+            const response = await fetch(reviewForm.action, {
+
+                method: 'POST',
+
+                body: new FormData(reviewForm),
+
+                headers: {
+                    'Accept': 'application/json'
+                }
+
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка отправки');
+            }
+
+            const card = reviewForm.closest('.review-card');
+
+            card.innerHTML = `
+
+                <div class="review-thanks"
+                     role="status"
+                     tabindex="-1">
+
+                    <svg class="thanks-envelope"
+                         viewBox="0 0 160 120"
+                         aria-hidden="true">
+
+                        <rect x="20" y="35"
+                              width="120" height="80"
+                              rx="6"
+                              fill="#E6D5B9"
+                              stroke="#C4A16A"/>
+
+                        <rect x="48" y="8"
+                              width="64" height="80"
+                              rx="3"
+                              fill="#FFFDF5"
+                              stroke="#C4A16A"/>
+
+                        <path d="M58 23H102
+                                 M58 32H102
+                                 M58 41H102
+                                 M58 50H102"
+                              stroke="#A3B29D"
+                              stroke-width="1.5"/>
+
+                        <path d="M20 35L80 78L140 35V109
+                                 Q140 115 134 115H26
+                                 Q20 115 20 109Z"
+                              fill="#F0E4D1"
+                              stroke="#C4A16A"/>
+
+                        <path d="M21 112L64 69
+                                 M139 112L96 69"
+                              stroke="#C4A16A"
+                              fill="none"/>
+
+                        <circle cx="80" cy="78"
+                                r="17"
+                                fill="#884954"/>
+
+                        <g fill="#F5EFE4"
+                           transform="translate(80 78)">
+
+                            <ellipse cy="5" rx="6" ry="5"/>
+                            <ellipse cx="-9" cy="-4"
+                                     rx="3" ry="4"/>
+                            <ellipse cx="-3" cy="-10"
+                                     rx="3" ry="4"/>
+                            <ellipse cx="3" cy="-10"
+                                     rx="3" ry="4"/>
+                            <ellipse cx="9" cy="-4"
+                                     rx="3" ry="4"/>
+
+                        </g>
+
+                    </svg>
+
+                    <p class="thanks-eyebrow">
+                        Письмо доставлено
+                    </p>
+
+                    <h3>
+                        Спасибо за ваши добрые слова!
+                    </h3>
+
+                    <p>
+                        Ваше письмо уже отправилось
+                        в Волшебную библиотеку Чита.
+                    </p>
+
+                    <p>
+                        Каждый отзыв помогает нашей
+                        маленькой библиотеке расти,
+                        наполняться новыми историями
+                        и создавать ещё больше
+                        книжных чудес.
+                    </p>
+
+                    <div class="thanks-signature">
+
+                        До встречи между страницами!
+
+                        <br>
+
+                        Ваш лисёнок Чит
+
+                    </div>
+
+                    <a href="index.html#calendar"
+                       class="thanks-button">
+
+                        Вернуться к приключениям
+
+                    </a>
+
+                </div>
+
+            `;
+
+            card.querySelector('.review-thanks').focus({
+                preventScroll: true
+            });
+
+            card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+        } catch (error) {
+
+            status.textContent =
+                'Не удалось подтвердить отправку письма. ' +
+                'Проверьте интернет-соединение ' +
+                'и попробуйте ещё раз.';
+
+            button.disabled = false;
+            button.textContent = originalText;
+
+        }
+
+    });
+
+}
+
+</script>
+
 </body>
 
 </html>
