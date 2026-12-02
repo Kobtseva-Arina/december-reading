@@ -1160,3 +1160,186 @@
     border-radius: 30px;
     text-decoration: none;
 }
+
+/* ==================================
+   КНИГА ДОБРЫХ СЛОВ
+   ================================== */
+
+.reviews-section {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: #FCF8EF;
+    border: 1px solid #DED5C5;
+    border-radius: 24px;
+    padding: clamp(22px, 5vw, 45px);
+    margin: 35px 0;
+    box-shadow: 0 12px 30px rgba(73, 61, 50, 0.05);
+}
+
+.review-card h3 {
+    color: #344C40;
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-form label,
+.review-rating legend {
+    color: #344C40;
+    font-weight: 600;
+}
+
+.review-form input[type="text"],
+.review-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid #D8CFC0;
+    border-radius: 12px;
+
+    background: #FFFDF8;
+    color: #493D32;
+
+    font: inherit;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+    outline: 2px solid #A3B29D;
+    outline-offset: 2px;
+}
+
+/* Звёздочки для оценки */
+
+.review-rating {
+    border: 0;
+    margin: 10px 0;
+    padding: 0;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.rating-stars input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.rating-stars label {
+    color: #D8CFC0;
+    font-size: clamp(30px, 6vw, 45px);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #C4A16A;
+}
+
+.rating-stars input:focus-visible + label {
+    outline: 2px solid #344C40;
+    outline-offset: 3px;
+}
+
+/* Разрешение на публикацию */
+
+.review-form .review-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.review-checkbox input {
+    accent-color: #344C40;
+    margin-top: 4px;
+}
+
+.review-note {
+    font-size: 13px;
+    color: #796B5D;
+    line-height: 1.5;
+}
+
+/* Кнопка отправки */
+
+.review-submit {
+    background: #344C40;
+    color: #F5EFE4;
+    border: none;
+    border-radius: 40px;
+    padding: 16px 25px;
+    cursor: pointer;
+}
+
+.review-submit:hover {
+    background: #884954;
+}
+
+/* Подпись Чита */
+
+.review-signature {
+    color: #884954;
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    text-align: center;
+    line-height: 1.5;
+    margin: 35px 0;
+}
+
+.review-back {
+    text-align: center;
+}
+
+@media screen and (max-width: 700px) {
+
+    .reviews-section {
+        padding: 25px 16px;
+    }
+
+    .review-card {
+        padding: 24px 18px;
+    }
+
+    .review-signature {
+        font-size: 25px;
+    }
+
+    body:has(.reviews-section) .topbar {
+        flex-wrap: wrap;
+    }
+
+    body:has(.reviews-section) .topbar nav {
+        display: flex;
+        position: static;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+}
